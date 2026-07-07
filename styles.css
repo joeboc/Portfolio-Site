@@ -1,0 +1,363 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    color: #151515;
+}
+
+.hero {
+    min-height: 100vh;
+    background-image: url("./assets/background.png");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.hero-title {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    margin: 0;
+
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(8rem, 23vw, 24rem);
+    line-height: 0.8;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    color: #d83318;
+    z-index: 1;
+}
+
+.jbbob-blurb {
+    position: absolute;
+    right: 8%;
+    bottom: 16%;
+    z-index: 2;
+    max-width: 380px;
+}
+
+.jbbob-blurb h2 {
+    margin: 0 0 0.75rem;
+    font-size: 3.5rem;
+    line-height: 1;
+}
+
+.jbbob-blurb p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+.social-card {
+    position: absolute;
+    top: 58%;
+    left: 11%;
+
+    width: clamp(160px, 13vw, 220px);
+    text-align: center;
+
+    z-index: 2;
+}
+.social-label {
+    margin: 0 0 0.65rem;
+
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.55rem;
+}
+
+.social-link {
+    width: clamp(54px, 5vw, 76px);
+    min-height: clamp(58px, 5.5vw, 82px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.25rem, 0.5vw, 0.4rem);
+
+    padding: clamp(0.4rem, 0.6vw, 0.65rem);
+
+    color: #151515;
+    text-decoration: none;
+
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(21, 21, 21, 0.12);
+    border-radius: clamp(14px, 1.2vw, 18px);
+
+    backdrop-filter: blur(8px);
+    filter: drop-shadow(0 0.7rem 1rem rgba(0, 0, 0, 0.08));
+
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.social-link:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.social-link img {
+    width: clamp(24px, 2.4vw, 34px);
+    height: clamp(24px, 2.4vw, 34px);
+    object-fit: contain;
+    display: block;
+}
+
+.social-link span {
+    font-size: clamp(0.55rem, 0.65vw, 0.7rem);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.jbbob-portrait {
+    position: absolute;
+    left: 50%;
+    top: 15%;
+
+    transform: translateX(-50%);
+
+    width: clamp(420px, 42vw, 750px);
+    text-align: center;
+
+    z-index: 3;
+}
+
+.jbbob-photo {
+    width: 100%;
+    display: block;
+
+    filter: drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.18));
+}
+
+.jbbob-caption {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 1.25rem);
+
+    transform: translateX(-50%);
+
+    margin: 0;
+    padding: 0.45rem 0.85rem;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    color: #151515;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(21, 21, 21, 0.15);
+    border-radius: 999px;
+
+    backdrop-filter: blur(8px);
+}
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 2rem 3.5rem;
+    z-index: 10;
+}
+
+.nav a,
+.nav-button,
+.build-number {
+    font-family: "Inter", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #151515;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.nav-button {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.nav {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.hire-dialog {
+    width: min(90vw, 520px);
+    padding: 0;
+
+    border: none;
+    border-radius: 28px;
+
+    background: rgba(255, 255, 255, 0.88);
+    color: #151515;
+
+    box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.25);
+}
+
+.hire-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+}
+
+.hire-dialog-content {
+    position: relative;
+    padding: 2rem;
+}
+
+.dialog-close-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+
+    border: none;
+    background: none;
+
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.dialog-eyebrow {
+    margin: 0 0 0.5rem;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    color: #d83318;
+}
+
+.hire-dialog h2 {
+    margin: 0 0 0.75rem;
+
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.dialog-intro {
+    margin: 0 0 1.5rem;
+    line-height: 1.5;
+}
+
+.hire-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.hire-form label {
+    display: grid;
+    gap: 0.4rem;
+
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.hire-form input,
+.hire-form select,
+.hire-form textarea {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+
+    border: 1px solid rgba(21, 21, 21, 0.2);
+    border-radius: 14px;
+
+    font: inherit;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.form-submit-button {
+    margin-top: 0.5rem;
+    padding: 0.9rem 1rem;
+
+    border: none;
+    border-radius: 999px;
+
+    font: inherit;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    color: white;
+    background: #d83318;
+
+    cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+    .hero {
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    .hero-title {
+        top: 14%;
+        font-size: clamp(6rem, 22vw, 12rem);
+        letter-spacing: 0.03em;
+    }
+
+    .jbbob-portrait {
+        left: 50%;
+        top: 21%;
+        width: clamp(320px, 48vw, 430px);
+    }
+
+    .jbbob-caption {
+        display: none;
+    }
+
+ .jbbob-blurb {
+    left: 50%;
+    right: auto;
+    top: 82%;
+    bottom: auto;
+
+    transform: translateX(-50%);
+
+    max-width: 420px;
+    text-align: center;
+    z-index: 2;
+}
+
+    .jbbob-blurb h2 {
+        font-size: 3rem;
+    }
+
+    .jbbob-blurb p {
+        font-size: 0.95rem;
+        line-height: 1.45;
+    }
+
+    .social-card {
+        display: none;
+    }
+}
